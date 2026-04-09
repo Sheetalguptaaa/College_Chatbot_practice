@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College AI Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="chat-wrapper">
+    <div class="chat-header">
+        🎓 College Assistant
+    </div>
+
+    <div id="chat-box" class="chat-box"></div>
+
+    <div class="input-area">
+        <input type="text" id="user-input" placeholder="Ask about admissions, courses, campus...">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<script>
+async function sendMessage() {
+    let inputField = document.getElementById("user-input");
+    let message = inputField.value;
+    if (!message) return;
+
+    let chatBox = document.getElementById("chat-box");
+
+    chatBox.innerHTML += `<div class="message user">${message}</div>`;
+
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ message: message })
+    });
+
+    const data = await response.json();
+
+    chatBox.innerHTML += `<div class="message bot">${data.response}</div>`;
+
+    inputField.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+</body>
+</html>
