@@ -48,3 +48,25 @@ The **College Website Chatbot** is a modern, interactive chatbot designed to hel
 ---
 
 ## 📁 Project Structure  
+
+project/
+│── app.py
+│── requirements.txt
+│── Procfile
+│
+├── templates/
+│ └── index.html
+│
+├── static/
+│ └── style.css
+
+
+
+---
+
+## ⚙️ Installation & Setup  
+
+### 1️⃣ Clone Repository  
+```bash
+git clone https://github.com/your-username/college-chatbot.git
+cd college-chatbot
